@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRODUCTOS</title>
+</head>
+<body>
+    
+    <H1>LISTA DE PRODUCTOS</H1>
+    <button onclick = "mostrarProductos()">MOSTRAR PRODUCTOS</button>
+    <ul id = "lista"></ul>
+
+    <script>
+        function mostrarProductos(){
+            const conexion = new XMLHttpRequest(); //crear conexion
+
+            conexion.onload = function(){
+                const productos = JSON.parse(this.responseText) //convertir JSON a lista
+
+                const lista = document.getElementById('lista'); 
+                lista.innerHTML= "" //limpiar lista
+
+
+                for(let i = 0; i < productos.length; i++){
+                    const item = document.createElement("li")
+                    item.textContent = productos[i].nombre + " Q. " + productos[i].precio;
+                    lista.appendChild(item);
+                }
+
+            };
+
+            conexion.open("GET", "http://localhost:8000/productos"); // conectar a la api
+            conexion.send(); //enviar la solicitud
+
+        }
+
+    </script>
+</body>
+</html>
